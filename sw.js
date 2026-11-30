@@ -3,14 +3,13 @@
 // Strategi: Cache First untuk aset sendiri, Stale-While-Revalidate untuk CDN
 // ============================================================
 
-const CACHE_NAME = 'bubut-v1';
+const CACHE_NAME = 'bubut-v2';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './materi.html',
   './video.html',
-  './simulasi.html',
   './kuiz.html',
   './profil.html',
   './login.html',
