@@ -168,9 +168,9 @@ footer {
 #beranda .grid-info .box p { font-size: 0.9rem; color: #475569; }
 
 /* ==========================================================
-   GAYA UNTUK FITUR INTERAKTIF (KALKULATOR & KUIS)
+   GAYA UNTUK FITUR INTERAKTIF (KUIS)
    ========================================================== */
-input[type="number"], select {
+input[type="text"], select {
     width: 100%;
     padding: 12px;
     margin-bottom: 15px;
