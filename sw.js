@@ -3,7 +3,9 @@
 // Strategi: Cache First untuk aset sendiri, Stale-While-Revalidate untuk CDN
 // ============================================================
 
-const CACHE_NAME = 'bubut-v2';
+// PENTING: Naikkan versi ini setiap kali Anda mengubah file HTML/CSS/JS
+// agar browser menghapus cache lama dan mengambil file terbaru.
+const CACHE_NAME = 'bubut-v3';
 
 const CORE_ASSETS = [
   './',
@@ -89,7 +91,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // ---------- 3. CDN EKSTERNAL (Google Fonts, Font Awesome, Three.js, dll) ----------
+  // ---------- 3. CDN EKSTERNAL (Google Fonts, Font Awesome, dll) ----------
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request).then((response) => {
