@@ -30,30 +30,7 @@ if (mybutton) {
     }
 }
 
-// 3. KALKULATOR RPM MESIN BUBUT (Fitur Simulasi)
-// Rumus: n = (1000 * Vc) / (π * d)
-// n = Putaran (RPM), Vc = Kecepatan Potong (m/menit), d = Diameter (mm)
-
-function hitungRPM() {
-    const vc = parseFloat(document.getElementById("vc").value);
-    const d = parseFloat(document.getElementById("diameter").value);
-    
-    if (isNaN(vc) || isNaN(d) || d <= 0) {
-        document.getElementById("hasil-rpm").innerHTML = "Masukkan angka yang valid!";
-        return;
-    }
-
-    const pi = Math.PI;
-    const rpm = (1000 * vc) / (pi * d);
-    
-    // Tampilkan hasil (dibulatkan ke 2 desimal)
-    document.getElementById("hasil-rpm").innerHTML = "Putaran: <b>" + rpm.toFixed(2) + " RPM</b>";
-    
-    // Tambahkan efek visual
-    document.getElementById("hasil-rpm").style.color = "#2563eb";
-}
-
-// 4. SISTEM KUIS INTERAKTIF (Contoh 3 Soal)
+// 3. SISTEM KUIS INTERAKTIF (Contoh 3 Soal)
 const kuisData = [
     {
         soal: "Apa fungsi utama dari mesin bubut?",
@@ -139,7 +116,7 @@ function hitungSkor() {
     }
 }
 
-// 5. INTERAKSI NAVBAR (Aktifkan link berdasarkan halaman)
+// 4. INTERAKSI NAVBAR (Aktifkan link berdasarkan halaman)
 // Script ini otomatis menandai menu aktif jika URL mengandung nama file
 document.addEventListener("DOMContentLoaded", function() {
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
