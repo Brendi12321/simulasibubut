@@ -5,29 +5,37 @@
 // 1. SMOOTH SCROLL (Jika menggunakan link anchor #)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
+        // Cek apakah href hanya '#' atau ada targetnya
+        const target = this.getAttribute('href');
+        if (target && target !== '#') {
+            e.preventDefault();
+            const targetElement = document.querySelector(target);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        }
     });
 });
 
 // 2. TOMBOL KEMBALI KE ATAS (Floating Button)
-// Tambahkan HTML <button id="myBtn"> di akhir body jika ingin fitur ini
 const mybutton = document.getElementById("myBtn");
 if (mybutton) {
-    window.onscroll = function() {scrollFunction()};
-    function scrollFunction() {
+    window.onscroll = function() {
         if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
             mybutton.style.display = "block";
         } else {
             mybutton.style.display = "none";
         }
-    }
+    };
+    
     mybutton.onclick = function() {
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-    }
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    };
 }
 
 // 3. SISTEM KUIS INTERAKTIF (Contoh 3 Soal)
@@ -57,21 +65,31 @@ function mulaiKuis() {
     currentQuestion = 0;
     score = 0;
     userAnswers = [];
-    document.getElementById("quiz-result").innerHTML = "";
-    document.getElementById("next-btn").style.display = "block";
+    
+    const quizResult = document.getElementById("quiz-result");
+    const nextBtn = document.getElementById("next-btn");
+    
+    if (quizResult) quizResult.innerHTML = "";
+    if (nextBtn) nextBtn.style.display = "block";
+    
     loadQuestion();
 }
 
 function loadQuestion() {
     const q = kuisData[currentQuestion];
-    document.getElementById("question").innerHTML = (currentQuestion + 1) + ". " + q.soal;
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    
+    if (!questionEl || !optionsEl) return;
+
+    questionEl.innerHTML = (currentQuestion + 1) + ". " + q.soal;
     
     let optionsHtml = "";
     q.opsi.forEach((opsi, index) => {
         optionsHtml += `<button class="option-btn" onclick="pilihJawaban(${index})">${opsi}</button>`;
     });
     
-    document.getElementById("options").innerHTML = optionsHtml;
+    optionsEl.innerHTML = optionsHtml;
 }
 
 function pilihJawaban(index) {
@@ -80,9 +98,15 @@ function pilihJawaban(index) {
     
     // Highlight pilihan (sederhana)
     const buttons = document.querySelectorAll(".option-btn");
-    buttons.forEach(btn => btn.style.background = "#eef2f6");
-    buttons[index].style.background = "#2563eb";
-    buttons[index].style.color = "#fff";
+    buttons.forEach(btn => {
+        btn.style.background = "#eef2f6";
+        btn.style.color = "#1a2639"; // Reset color
+    });
+    
+    if (buttons[index]) {
+        buttons[index].style.background = "#2563eb";
+        buttons[index].style.color = "#fff";
+    }
 
     // Pindah soal setelah jeda singkat
     setTimeout(nextQuestion, 500);
@@ -106,24 +130,32 @@ function hitungSkor() {
     }
     
     const hasil = document.getElementById("quiz-result");
-    document.getElementById("next-btn").style.display = "none";
-    hasil.innerHTML = `<h3>Skor Anda: ${score} / ${kuisData.length}</h3>`;
+    const nextBtn = document.getElementById("next-btn");
     
-    if (score === kuisData.length) {
-        hasil.innerHTML += "<p style='color:green;'>Luar Biasa! Anda menguasai materi! 🎉</p>";
-    } else {
-        hasil.innerHTML += "<p style='color:orange;'>Terus berlatih ya!</p>";
+    if (nextBtn) nextBtn.style.display = "none";
+    
+    if (hasil) {
+        hasil.innerHTML = `<h3>Skor Anda: ${score} / ${kuisData.length}</h3>`;
+        
+        if (score === kuisData.length) {
+            hasil.innerHTML += "<p style='color:green;'>Luar Biasa! Anda menguasai materi! 🎉</p>";
+        } else {
+            hasil.innerHTML += "<p style='color:orange;'>Terus berlatih ya!</p>";
+        }
     }
 }
 
 // 4. INTERAKSI NAVBAR (Aktifkan link berdasarkan halaman)
-// Script ini otomatis menandai menu aktif jika URL mengandung nama file
 document.addEventListener("DOMContentLoaded", function() {
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
     const navLinks = document.querySelectorAll(".nav-links a");
     
     navLinks.forEach(link => {
         const linkPath = link.getAttribute("href");
+        
+        // Lewati tombol login guru atau tombol logout
+        if (link.id === "guruModeBtn" || link.id === "btnLogoutSiswa") return;
+
         if (linkPath === currentPath) {
             link.classList.add("active");
         } else {
