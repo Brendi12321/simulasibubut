@@ -681,7 +681,8 @@
             if (session) {
 
                 // Pastikan mode guru juga tersimpan
-                localStorage.setItem("userMode", "guru");
+                // (gunakan sessionStorage agar konsisten dengan halaman lain)
+                sessionStorage.setItem("userMode", "guru");
 
                 window.location.href = "guru.html";
 
@@ -777,7 +778,8 @@
                     if (data.session) {
 
                         // ⭐ SET MODE GURU — agar splash tidak muncul lagi di index
-                        localStorage.setItem("userMode", "guru");
+                        // Gunakan sessionStorage agar konsisten dengan halaman lain
+                        sessionStorage.setItem("userMode", "guru");
 
 
                         showMessage(
